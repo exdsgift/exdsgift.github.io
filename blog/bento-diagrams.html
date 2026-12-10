@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bento diagrams / Gabriele Durante</title>
+<meta name="description" content="Named after the lunch box with a compartment for each thing: diagrams a coding agent draws and a script checks.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+
+<p class="h1">Bento diagrams: drawn by an agent, checked by a script</p>
+<p class="muted">2026-10-15</p>
+
+<p>A bentō (弁当) is a Japanese lunch box with a compartment for each thing. Nothing touches anything else, and the layout of the compartments tells you what the meal is before you taste it. I wanted the same from the diagrams coding agents draw, so the skill took the name.</p>
+
+<p>Agents describe a system well in words. Ask one for a picture and nobody checks the result: labels spill out of their boxes, arrows cut through cards, the dark theme is an afterthought. The agent can't see what it drew, so it can't fix it. <a href="https://github.com/exdsgift/shuji-skills/tree/main/skills/bento-diagrams">bento-diagrams</a> gives it a way to look.</p>
+
+<figure>
+    <picture>
+        <source data-dark srcset="../writing/bento-diagrams/optimizer-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="../writing/bento-diagrams/optimizer-light.svg" width="1505" height="843" alt="Five stage columns from a task's resource request through candidates, estimate and plan to launch; a failed launch is blocked and loops back into the candidate filter.">
+    </picture>
+    <figcaption>How SkyPilot's optimizer picks where a task runs, drawn by an agent from the source code.</figcaption>
+</figure>
+
+<p class="h2">How it works</p>
+
+<p><strong>Compartments, then cards.</strong> Grey compartments hold the parts of a system, cards say what each part is, thin arrows say what moves. An outline says how a path ends: green when it succeeds, red when it stops. Decisions and retries are yellow. The look is Apple's system UI, with Instrument Sans and the system colours.</p>
+
+<p><strong>The question picks the layout.</strong> Who does what is a swimlane, where things run is boxes inside boxes, what a thing can become is a state machine, when is a roadmap. Each of the fifteen layouts has its grid written down, so two agents asked the same question draw the same picture.</p>
+
+<p><strong>One file for both themes.</strong> Every colour is stored as a light and dark pair inside a single <code>.drawio</code> file. The picture follows whatever shows it, and a person can still open it in draw.io and move a box.</p>
+
+<p><strong>A script looks at the picture.</strong> <code>render.mjs</code> exports each page through draw.io and lays the text out in a real browser with the real fonts. It fails on overlaps, lines through words, crossings without a bridge, and near misses of a few pixels, and names the fix for each. It exits with 1 until every page is clean, so the agent draws, checks and fixes on its own.</p>
+
+<p>The last step is most of the skill. A rule written in a prompt gets skipped when nothing checks it. An exit code doesn't get skipped.</p>
+
+<p class="h2">Try it</p>
+
+<p>Any agent, with Node.js:</p>
+
+<pre><code>npx skills add exdsgift/shuji-skills --skill bento-diagrams</code></pre>
+
+<p>In Claude Code, the <code>shuji</code> plugin brings every shuji skill at once and runs this one as <code>/shuji:bento-diagrams</code>:</p>
+
+<pre><code>claude plugin install shuji --marketplace exdsgift/shuji-skills</code></pre>
+
+<p>Then ask for a diagram in plain words. The check needs Node 18, the draw.io desktop app, and Chrome or Edge.</p>
+
+<p class="h2">References</p>
+
+<ul>
+    <li><a href="https://github.com/exdsgift/shuji-skills/tree/main/skills/bento-diagrams">bento-diagrams</a>, part of <a href="https://github.com/exdsgift/shuji-skills">shuji</a>.</li>
+    <li>The <a href="https://agentskills.io/specification">Agent Skills specification</a>, the format that runs it in Claude Code, Codex, Cursor and others.</li>
+    <li><a href="https://www.drawio.com/">draw.io</a>, the editor and renderer behind the <code>.drawio</code> files.</li>
+    <li>Apple's Human Interface Guidelines on <a href="https://developer.apple.com/design/human-interface-guidelines/color">colour</a>.</li>
+</ul>
+
+<p><a href="/blog">blog</a> · <a href="/">home</a></p>
+
+</body>
+</html>

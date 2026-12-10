@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumi diagrams / Gabriele Durante</title>
+<meta name="description" content="Named after the ink of brush painting: Mermaid diagrams and charts in grey with one accent, rendered by Pele and checked before they ship.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+</head>
+<body>
+
+<p class="h1">Sumi diagrams: Mermaid an agent writes and a script checks</p>
+<p class="muted">2026-10-18</p>
+
+<p>Sumi (墨) is the ink of East Asian brush painting: a picture in grey ink, and one vermilion seal. I wanted the diagrams in my READMEs and notes to look like that, quiet enough to read and with one mark that says where to look, so the skill took the name.</p>
+
+<p>Most diagrams a coding agent writes are Mermaid text: it lives in the repo, reads in a diff, and the agent can edit it next week. But Mermaid lets mistakes through without an error, and nobody looks at the picture it draws. <a href="https://github.com/exdsgift/shuji-skills/tree/main/skills/sumi-diagrams">sumi-diagrams</a> writes the text, renders it, and looks.</p>
+
+<figure>
+    <picture>
+        <source data-dark srcset="../writing/sumi-diagrams/sequence-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="../writing/sumi-diagrams/sequence-light.svg" width="905" height="579" alt="A browser signs in through the backend and the identity provider with the authorization code flow and PKCE; the backend keeps the verifier, the client secret and the tokens.">
+    </picture>
+    <figcaption>The authorization code flow with PKCE, written by an agent into an Obsidian note.</figcaption>
+</figure>
+
+<p class="h2">How it works</p>
+
+<p><strong>Mermaid, drawn by Pele.</strong> <a href="https://pele.run">Pele</a> is the Mermaid renderer Obsidian built for its next version: its own layout, no dependencies, a few milliseconds per diagram. It reads Mermaid 12.1 and draws every type Mermaid has, the new ones included: swimlane, agentflow, tree view, wardley, venn, ishikawa.</p>
+
+<p><strong>Grey ink, one seal.</strong> Boxes, lines and words are grey. One orange accent marks the arrowheads, so the eye follows the flow, and outlines the one node a diagram is about. A dashed outline marks what is outside the system. A chart with one series wears the same orange; with several, the series take the Okabe-Ito colours, ordered so neighbours stay apart for colour-blind readers.</p>
+
+<p><strong>The question picks the type.</strong> Who does what is a swimlane, who calls whom is a sequence, what a thing can become is a state machine, what the database holds is an ER diagram, when is a gantt. Each of the 32 types has a verified example and a note on what Pele rejects or quietly misreads.</p>
+
+<p><strong>One SVG for both themes.</strong> The colours are CSS variables, and the dark ones take over when the reader's system is dark. A README gets a light and a dark file instead, because GitHub picks the image by the theme chosen on GitHub. An Obsidian note gets the Mermaid block itself, checked at note and phone width.</p>
+
+<p><strong>A script looks at the picture.</strong> <code>render.mjs</code> renders the source with Pele and fails on what Mermaid lets through: a style on a node that doesn't exist, a Gantt date that misses its format, a label that won't wrap. It also fails on edges through nodes, labels on top of each other, and a picture so wide its text would shrink below 11 px. It lists every parse error at once, each with its fix, and exits with 1 until it prints <code>check: clean</code>.</p>
+
+<p>Mermaid only tells the agent whether the text parses. The script tells it whether the picture reads.</p>
+
+<p class="h2">Try it</p>
+
+<p>Any agent, with Node.js:</p>
+
+<pre><code>npx skills add exdsgift/shuji-skills --skill sumi-diagrams</code></pre>
+
+<p>In Claude Code, the <code>shuji</code> plugin brings every shuji skill at once and runs this one as <code>/shuji:sumi-diagrams</code>:</p>
+
+<pre><code>claude plugin install shuji --marketplace exdsgift/shuji-skills</code></pre>
+
+<p>Then ask for a diagram or a chart in plain words. The check needs Node 20 and installs Pele from npm on its first run; it uses Chrome, Edge or Chromium for the font check when it finds one.</p>
+
+<p class="h2">References</p>
+
+<ul>
+    <li><a href="https://github.com/exdsgift/shuji-skills/tree/main/skills/sumi-diagrams">sumi-diagrams</a>, part of <a href="https://github.com/exdsgift/shuji-skills">shuji</a>.</li>
+    <li><a href="https://pele.run">Pele</a>, the renderer, and the <a href="https://mermaid.js.org">Mermaid syntax</a> it reads.</li>
+    <li>Okabe and Ito, <a href="https://jfly.uni-koeln.de/color/">Color Universal Design</a>, the series colours.</li>
+    <li>The <a href="https://agentskills.io/specification">Agent Skills specification</a>, the format that runs it in Claude Code, Codex, Cursor and others.</li>
+</ul>
+
+<p><a href="/blog">blog</a> · <a href="/">home</a></p>
+
+</body>
+</html>
